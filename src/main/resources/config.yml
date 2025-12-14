@@ -1,0 +1,46 @@
+name: lifes
+version: '1.0'
+main: org.mystuff.lifes.Lifes
+api-version: '1.21.10'
+commands:
+  smite:
+    description: Smite a player
+    usage: /smite <player>
+
+  devildeal:
+    description: Transfer hearts between players via the devil
+    usage: /devildeal <fromPlayer> <toPlayer> <hearts>
+    permission: lifesplugin.devil
+
+  rainbowarmor:
+    description: Toggle rainbow armor effect
+    usage: /rainbowarmor
+
+  bedrock:
+    description: Give yourself bedrock
+    usage: /bedrock
+
+  goldhelmet:
+    description: Gives a gold helmet with Mending, Unbreaking III, and Regen effect
+    usage: /goldhelmet
+
+  knockbackstick:
+    description: Gives a stick with Knockback 15
+    usage: /knockbackstick
+
+  unmovablehelmet:
+    description: Gives a stick with Knockback 15
+    usage: /unmovablehelmet
+
+  sethearts:
+    description: Set a player to 10 hearts
+    usage: /sethearts <player>
+
+  resethealth:
+    description: Resets all players' health to full
+    usage: /resethealth
+
+permissions:
+  lifesplugin.devil:
+    description: Allows mediating devil deals (heart trades)
+    default: op
