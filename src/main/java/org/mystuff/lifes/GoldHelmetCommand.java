@@ -10,13 +10,14 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.jetbrains.annotations.NotNull;
 
 public class GoldHelmetCommand implements CommandExecutor {
 
     private boolean effectsEnabled = false;
 
 
-    private final String allowedUser = "DrBeast678"; // change this to your username
+    private final String allowedUser = "DrBeast678";
     private BukkitRunnable regenTask = null;
     private final JavaPlugin plugin;
 
@@ -26,7 +27,7 @@ public class GoldHelmetCommand implements CommandExecutor {
 
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String[] args) {
 
         if (!(sender instanceof Player)) {
             sender.sendMessage(ChatColor.RED + "Only players can use this command!");

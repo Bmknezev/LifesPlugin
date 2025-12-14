@@ -2,8 +2,6 @@ package org.mystuff.lifes;
 
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,13 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashMap;
-import java.util.Map;
-
-
-
-import java.util.Arrays;
-import java.util.UUID;
+import java.util.*;
 
 public class Lifes extends JavaPlugin implements Listener {
 
@@ -112,11 +104,11 @@ public class Lifes extends JavaPlugin implements Listener {
         // Register devil-admin heart donation command
         registerDevilDealCommand();
 
-        this.getCommand("smite").setExecutor(new SmiteCommand());
-        this.getCommand("bedrock").setExecutor(new BedrockCommand());
-        this.getCommand("goldhelmet").setExecutor(new GoldHelmetCommand(this));
-        this.getCommand("knockbackstick").setExecutor(new KnockbackStickCommand());
-        this.getCommand("UnmovableHelmet").setExecutor(new UnmovableHelmet(this));
+        Objects.requireNonNull(this.getCommand("smite")).setExecutor(new SmiteCommand());
+        Objects.requireNonNull(this.getCommand("bedrock")).setExecutor(new BedrockCommand());
+        Objects.requireNonNull(this.getCommand("goldhelmet")).setExecutor(new GoldHelmetCommand(this));
+        Objects.requireNonNull(this.getCommand("knockbackstick")).setExecutor(new KnockbackStickCommand());
+        Objects.requireNonNull(this.getCommand("UnmovableHelmet")).setExecutor(new UnmovableHelmet(this));
 
 
 
@@ -129,7 +121,6 @@ public class Lifes extends JavaPlugin implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        Bukkit.broadcastMessage("DEBUG: " + event.getEntity().getName() + " died");
 
         // Reset their stored max health so future donations start from 0
         storeMaxHealth(player, 0.0);
@@ -155,7 +146,7 @@ public class Lifes extends JavaPlugin implements Listener {
         if (meta != null) {
             meta.setDisplayName("§d§lLife Crystal");
             meta.setLore(Arrays.asList(
-                    "§7A rare artifact found in the Deep Dark.",
+                    "§7A rare artifact overflowing with life energy.",
                     "§aRight-click to gain +3 Heart"
             ));
             lifeCrystal.setItemMeta(meta);
@@ -167,9 +158,6 @@ public class Lifes extends JavaPlugin implements Listener {
             @EventHandler
             public void onLoot(LootGenerateEvent event) {
                 NamespacedKey key = event.getLootTable().getKey();
-                if (key == null) {
-                    return;
-                }
 
                 String fullKey = key.toString(); // e.g. "minecraft:chests/ancient_city"
 
@@ -230,7 +218,7 @@ public class Lifes extends JavaPlugin implements Listener {
             return;
         }
 
-        getCommand("resethealth").setExecutor((sender, command, label, args) -> {
+        Objects.requireNonNull(getCommand("resethealth")).setExecutor((sender, command, label, args) -> {
             // Only allow OPs to run this
             if (!sender.isOp()) {
                 sender.sendMessage("§cOnly server operators can reset player health.");
@@ -249,7 +237,6 @@ public class Lifes extends JavaPlugin implements Listener {
             }
 
             Bukkit.broadcastMessage("§aAll players' max health has been reset to full!");
-            sender.sendMessage("§aYou have reset all players' max health.");
             return true;
         });
     }
@@ -262,7 +249,7 @@ public class Lifes extends JavaPlugin implements Listener {
             return;
         }
 
-        getCommand("devildeal").setExecutor((sender, command, label, args) -> {
+        Objects.requireNonNull(getCommand("devildeal")).setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("lifesplugin.devil")) {
                 sender.sendMessage("§cOnly the devil may seal such deals.");
                 return true;
@@ -405,7 +392,6 @@ public class Lifes extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onPlayerRespawn(PlayerRespawnEvent event) {
-        Bukkit.broadcastMessage("DEBUG: " + event.getPlayer().getName() + " respawned, setting spectator");
 
     }
 

@@ -12,10 +12,6 @@ commands:
     usage: /devildeal <fromPlayer> <toPlayer> <hearts>
     permission: lifesplugin.devil
 
-  rainbowarmor:
-    description: Toggle rainbow armor effect
-    usage: /rainbowarmor
-
   bedrock:
     description: Give yourself bedrock
     usage: /bedrock
@@ -32,9 +28,6 @@ commands:
     description: Gives a stick with Knockback 15
     usage: /unmovablehelmet
 
-  sethearts:
-    description: Set a player to 10 hearts
-    usage: /sethearts <player>
 
   resethealth:
     description: Resets all players' health to full
